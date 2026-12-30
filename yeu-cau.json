@@ -1,0 +1,432 @@
+[
+  {
+    "id": "FR-01",
+    "title": "Tra cứu tour theo điểm đến",
+    "epic": "E1",
+    "source": "BR-01",
+    "actor": "Khách du lịch",
+    "need": "tìm tour theo tên địa danh, kể cả khi gõ không dấu",
+    "value": "tìm nhanh hành trình phù hợp",
+    "priority": "Must",
+    "milestone": "M1",
+    "status": "Sẵn sàng rà soát",
+    "depends": [],
+    "tests": [
+      {
+        "given": "Có tour Đà Nẵng đã công bố và một tour Đà Nẵng còn ở bản nháp",
+        "when": "Nhập “da nang” rồi bấm Tìm",
+        "then": "Chỉ tour đã công bố ở Đà Nẵng xuất hiện."
+      },
+      {
+        "given": "Không có tour nào đến Phú Yên",
+        "when": "Tìm “Phú Yên”",
+        "then": "Trang báo chưa có kết quả và cho phép xóa điều kiện tìm."
+      }
+    ]
+  },
+  {
+    "id": "FR-02",
+    "title": "Lọc theo ngày và khoảng giá",
+    "epic": "E1",
+    "source": "BR-01",
+    "actor": "Khách du lịch",
+    "need": "kết hợp bộ lọc thời gian và giá mỗi người",
+    "value": "chọn được chuyến trong ngân sách",
+    "priority": "Should",
+    "milestone": "M1",
+    "status": "Đang phân tích",
+    "depends": [
+      "FR-01"
+    ],
+    "tests": [
+      {
+        "given": "Có hai chuyến ngày 12/06/2027, giá 2.000.000 và 2.500.000 đồng mỗi người, cùng một chuyến ngày 13/06/2027 giá 2.000.000 đồng",
+        "when": "Chọn ngày 12/06/2027, khoảng 1.000.000 đến 2.000.000 đồng",
+        "then": "Chỉ chuyến 2.000.000 đồng ngày 12/06 xuất hiện. Hai đầu khoảng giá đều được tính."
+      },
+      {
+        "given": "Giá tối thiểu đang là 3.000.000 đồng",
+        "when": "Nhập giá tối đa 2.000.000 đồng và bấm Lọc",
+        "then": "Trang báo giá tối đa phải từ 3.000.000 đồng trở lên và giữ các giá trị để sửa."
+      }
+    ]
+  },
+  {
+    "id": "FR-03",
+    "title": "Xem chi tiết lịch trình và chỗ trống",
+    "epic": "E1",
+    "source": "BR-01",
+    "actor": "Khách du lịch",
+    "need": "xem lịch trình, chi phí và số chỗ theo đợt khởi hành",
+    "value": "quyết định trước khi đặt chỗ",
+    "priority": "Must",
+    "milestone": "M1",
+    "status": "Sẵn sàng rà soát",
+    "depends": [],
+    "tests": [
+      {
+        "given": "Tour Hạ Long 2 ngày có đợt A còn 4 chỗ, giá 1.500.000 đồng mỗi người",
+        "when": "Mở chi tiết và chọn đợt A",
+        "then": "Trang hiện lịch trình hai ngày, dịch vụ bao gồm, ngày đi, đơn giá, 4 chỗ còn lại và nút đặt chỗ."
+      },
+      {
+        "given": "Đợt B của cùng tour đã hết chỗ",
+        "when": "Chuyển từ đợt A sang B",
+        "then": "Trang hiện “Hết chỗ” và vô hiệu hóa nút đặt cho đợt B."
+      }
+    ]
+  },
+  {
+    "id": "FR-04",
+    "title": "Công bố tour và đợt khởi hành",
+    "epic": "E1",
+    "source": "BR-01",
+    "actor": "Nhân viên điều hành",
+    "need": "công bố tour đã có đủ dữ liệu",
+    "value": "tránh hiển thị thông tin thiếu cho khách",
+    "priority": "Must",
+    "milestone": "M1",
+    "status": "Sẵn sàng rà soát",
+    "depends": [],
+    "tests": [
+      {
+        "given": "Nhân viên đã nhập tên, điểm đến, lịch trình, dịch vụ, ngày đi trong tương lai, giá 1.500.000 đồng và sức chứa 20",
+        "when": "Chọn Công bố",
+        "then": "Tour hiển thị công khai với đợt khởi hành còn 20 chỗ."
+      },
+      {
+        "given": "Một bản nháp có sức chứa 0, các trường khác hợp lệ",
+        "when": "Chọn Công bố",
+        "then": "Hệ thống báo sức chứa phải là số nguyên dương và giữ tour ở bản nháp."
+      }
+    ]
+  },
+  {
+    "id": "FR-05",
+    "title": "Đăng nhập để quản lý đơn",
+    "epic": "E2",
+    "source": "BR-02",
+    "actor": "Khách có tài khoản",
+    "need": "đăng nhập trước khi gửi đơn",
+    "value": "theo dõi các đơn gắn với tài khoản của mình",
+    "priority": "Must",
+    "milestone": "M2",
+    "status": "Sẵn sàng rà soát",
+    "depends": [],
+    "tests": [
+      {
+        "given": "Khách có tài khoản thử nghiệm hợp lệ và vừa chọn một đợt khởi hành",
+        "when": "Đăng nhập đúng từ trang đặt tour",
+        "then": "Khách trở lại biểu mẫu của đợt đã chọn trong phiên đã đăng nhập."
+      },
+      {
+        "given": "Khách chưa đăng nhập",
+        "when": "Gửi biểu mẫu đặt tour mà chưa hoàn thành đăng nhập",
+        "then": "Hệ thống yêu cầu đăng nhập, không tạo đơn và không giữ chỗ."
+      }
+    ]
+  },
+  {
+    "id": "FR-06",
+    "title": "Tính tiền trước khi gửi đơn",
+    "epic": "E2",
+    "source": "BR-02",
+    "actor": "Khách đã đăng nhập",
+    "need": "xem tổng chi phí theo số người",
+    "value": "kiểm tra khoản phải trả trước khi xác nhận",
+    "priority": "Must",
+    "milestone": "M2",
+    "status": "Sẵn sàng rà soát",
+    "depends": [
+      "FR-03",
+      "FR-05"
+    ],
+    "tests": [
+      {
+        "given": "Đơn giá 1.250.000 đồng, đợt đi còn 4 chỗ",
+        "when": "Nhập 3 người",
+        "then": "Biểu mẫu hiện đơn giá, số người và tổng 3.750.000 đồng trước khi gửi, số chỗ vẫn là 4."
+      },
+      {
+        "given": "Đợt đi còn 4 chỗ",
+        "when": "Nhập 0, 1,5 hoặc 5 người, mỗi lần một giá trị",
+        "then": "Mỗi giá trị đều bị từ chối và biểu mẫu yêu cầu nhập số nguyên từ 1 đến 4."
+      }
+    ]
+  },
+  {
+    "id": "FR-07",
+    "title": "Tạo đơn và giữ chỗ",
+    "epic": "E2",
+    "source": "BR-02",
+    "actor": "Khách đã đăng nhập",
+    "need": "nhận một mã đơn duy nhất khi gửi thông tin hợp lệ",
+    "value": "có căn cứ tra cứu và được giữ chỗ",
+    "priority": "Must",
+    "milestone": "M2",
+    "status": "Đang phân tích",
+    "depends": [
+      "FR-06"
+    ],
+    "tests": [
+      {
+        "given": "Đợt đi còn 5 chỗ, khách nhập họ tên, số điện thoại hợp lệ và chọn 2 người",
+        "when": "Gửi đơn rồi gửi lại cùng yêu cầu do mất kết nối",
+        "then": "Chỉ có một đơn Chờ xác nhận với cùng mã cho cả hai lần, lưu giá lúc đặt và đợt đi còn 3 chỗ."
+      },
+      {
+        "given": "Còn 1 chỗ khi khách gửi đơn 2 người, dù biểu mẫu trước đó hiển thị còn 2",
+        "when": "Gửi đơn",
+        "then": "Hệ thống báo chỉ còn 1 chỗ, không tạo đơn và không thay đổi số chỗ."
+      }
+    ]
+  },
+  {
+    "id": "FR-08",
+    "title": "Tra cứu lịch sử đặt tour",
+    "epic": "E2",
+    "source": "BR-02",
+    "actor": "Khách đã đăng nhập",
+    "need": "xem các đơn của mình từ mới đến cũ",
+    "value": "theo dõi tình trạng từng chuyến",
+    "priority": "Must",
+    "milestone": "M2",
+    "status": "Đang phân tích",
+    "depends": [
+      "FR-07"
+    ],
+    "tests": [
+      {
+        "given": "Khách có hai đơn được tạo ở hai thời điểm khác nhau",
+        "when": "Mở Đơn của tôi và chọn đơn mới nhất",
+        "then": "Đơn mới đứng đầu. Trang chi tiết hiện mã, ngày đi, số người, tổng tiền khi đặt và trạng thái hiện tại."
+      },
+      {
+        "given": "Tài khoản chưa từng đặt tour",
+        "when": "Mở Đơn của tôi",
+        "then": "Trang hiện “Bạn chưa có đơn” và đường dẫn đến danh sách tour."
+      }
+    ]
+  },
+  {
+    "id": "FR-09",
+    "title": "Xác nhận hoặc từ chối đơn",
+    "epic": "E3",
+    "source": "BR-03",
+    "actor": "Nhân viên điều hành",
+    "need": "xử lý đơn đang chờ và ghi lại lý do khi từ chối",
+    "value": "phản hồi cho khách và quản lý chỗ chính xác",
+    "priority": "Must",
+    "milestone": "M3",
+    "status": "Đang phân tích",
+    "depends": [
+      "FR-07"
+    ],
+    "tests": [
+      {
+        "given": "Một đơn Chờ xác nhận đã giữ 2 chỗ, đợt đi còn 3 chỗ",
+        "when": "Nhân viên xác nhận đơn",
+        "then": "Đơn chuyển thành Đã xác nhận, ghi người xử lý và thời điểm, số chỗ còn lại vẫn là 3."
+      },
+      {
+        "given": "Một đơn khác đang giữ 2 chỗ, đợt đi còn 3 chỗ",
+        "when": "Từ chối với lý do “Đợt đi tạm dừng”, sau đó thử từ chối lại",
+        "then": "Đơn ghi lý do và chuyển thành Đã từ chối. Số chỗ tăng lên 5 đúng một lần."
+      }
+    ]
+  },
+  {
+    "id": "FR-10",
+    "title": "Hủy đơn trước hạn",
+    "epic": "E3",
+    "source": "BR-03",
+    "actor": "Khách đã đăng nhập",
+    "need": "hủy đơn của mình trước giờ khởi hành ít nhất 48 giờ",
+    "value": "chủ động thay đổi lịch trình",
+    "priority": "Should",
+    "milestone": "M3",
+    "status": "Đang phân tích",
+    "depends": [
+      "FR-08",
+      "FR-09"
+    ],
+    "tests": [
+      {
+        "given": "Đơn Đã xác nhận của khách giữ 2 chỗ và còn đúng 48 giờ trước khi đi",
+        "when": "Khách xác nhận hủy đơn",
+        "then": "Đơn chuyển thành Đã hủy, ghi thời điểm và trả lại 2 chỗ đúng một lần."
+      },
+      {
+        "given": "Đơn Chờ xác nhận còn 47 giờ 59 phút trước khi đi",
+        "when": "Khách yêu cầu hủy",
+        "then": "Hệ thống giải thích hạn 48 giờ, giữ nguyên trạng thái và số chỗ."
+      }
+    ]
+  },
+  {
+    "id": "FR-11",
+    "title": "Gửi thông báo khi đơn thay đổi",
+    "epic": "E3",
+    "source": "BR-03",
+    "actor": "Khách đã đăng nhập",
+    "need": "nhận email báo kết quả xử lý đơn",
+    "value": "biết thay đổi mà không cần mở lại website",
+    "priority": "Should",
+    "milestone": "M3",
+    "status": "Backlog",
+    "depends": [
+      "FR-09",
+      "FR-10"
+    ],
+    "tests": [
+      {
+        "given": "Đơn vừa chuyển sang Đã xác nhận và hộp thư thử nghiệm đang hoạt động",
+        "when": "Kiểm tra hộp thư trong 5 phút",
+        "then": "Có một email nêu mã đơn, trạng thái mới, ngày đi và liên kết đến chi tiết đơn."
+      },
+      {
+        "given": "Dịch vụ thư thử nghiệm tạm ngừng khi đơn chuyển thành Đã hủy",
+        "when": "Xem lại đơn và hàng đợi thư sau lần gửi lỗi",
+        "then": "Đơn vẫn ở trạng thái Đã hủy và thư được đánh dấu chờ gửi lại."
+      }
+    ]
+  },
+  {
+    "id": "FR-12",
+    "title": "Xem báo cáo số chỗ theo đợt",
+    "epic": "E3",
+    "source": "BR-03",
+    "actor": "Nhân viên điều hành",
+    "need": "đối chiếu số chỗ chờ xác nhận, đã xác nhận và còn trống",
+    "value": "phát hiện sai lệch trước ngày đi",
+    "priority": "Could",
+    "milestone": "M3",
+    "status": "Backlog",
+    "depends": [
+      "FR-09",
+      "FR-10"
+    ],
+    "tests": [
+      {
+        "given": "Đợt có 20 chỗ, 3 chỗ chờ, 12 chỗ đã xác nhận, 2 chỗ đã hủy",
+        "when": "Xem báo cáo của đợt đó",
+        "then": "Báo cáo ghi sức chứa 20, chờ 3, đã xác nhận 12 và còn trống 5. Chỗ đã hủy không bị trừ."
+      },
+      {
+        "given": "Đợt mới có 16 chỗ và chưa có đơn",
+        "when": "Mở báo cáo của đợt mới",
+        "then": "Báo cáo ghi chờ 0, đã xác nhận 0 và còn trống 16."
+      }
+    ]
+  },
+  {
+    "id": "NFR-01",
+    "title": "Thời gian phản hồi khi tìm tour",
+    "epic": "E4",
+    "source": "BR-01",
+    "actor": "Khách du lịch",
+    "need": "nhận kết quả tìm kiếm trong thời gian ngắn",
+    "value": "so sánh các điểm đến liên tục",
+    "priority": "Should",
+    "milestone": "M1",
+    "status": "Đang phân tích",
+    "depends": [
+      "FR-01"
+    ],
+    "tests": [
+      {
+        "given": "Môi trường thử có 10.000 tour, 50 người dùng đồng thời, chạy làm nóng 1 phút",
+        "when": "Đo thời gian từ khi gửi truy vấn đến khi nhận đủ phản hồi của 1.000 lượt tìm thành công",
+        "then": "Ít nhất 950 trong 1.000 lượt trả kết quả trong tối đa 2 giây."
+      },
+      {
+        "given": "Giữ cùng cấu hình và dữ liệu thử",
+        "when": "Gửi 1.000 lượt tìm hợp lệ, tính cả lượt lỗi và quá hạn",
+        "then": "Có tối đa 10 lượt lỗi hoặc quá hạn 10 giây."
+      }
+    ]
+  },
+  {
+    "id": "NFR-02",
+    "title": "Giới hạn quyền xem và xử lý đơn",
+    "epic": "E4",
+    "source": "BR-04",
+    "actor": "Chủ đơn",
+    "need": "chỉ cho phép đúng người xem thông tin đặt tour và thực hiện nghiệp vụ",
+    "value": "giữ riêng tư cho người đi tour",
+    "priority": "Must",
+    "milestone": "M2",
+    "status": "Sẵn sàng rà soát",
+    "depends": [
+      "FR-05",
+      "FR-08"
+    ],
+    "tests": [
+      {
+        "given": "Có hai hồ sơ thử A và B, mỗi hồ sơ sở hữu một đơn",
+        "when": "Rà soát kết quả kiểm thử phân quyền xem chi tiết theo ma trận vai trò",
+        "then": "Mỗi khách chỉ xem được đơn của mình. Màn hình từ chối truy cập không hiển thị tên, số điện thoại hoặc chi tiết đơn của người khác."
+      },
+      {
+        "given": "Khách và nhân viên được gán hai vai trò riêng, cùng có một đơn Chờ xác nhận trong phạm vi xem",
+        "when": "Đối chiếu quyền xác nhận và từ chối đơn của hai vai trò",
+        "then": "Chỉ nhân viên điều hành có quyền xác nhận hoặc từ chối. Quyền khách không làm thay đổi trạng thái qua hai thao tác này."
+      }
+    ]
+  },
+  {
+    "id": "NFR-03",
+    "title": "Toàn vẹn số chỗ khi đặt đồng thời",
+    "epic": "E4",
+    "source": "BR-02",
+    "actor": "Nhân viên điều hành",
+    "need": "duy trì tổng số chỗ hợp lệ khi nhiều người cùng đặt",
+    "value": "tránh bán vượt sức chứa",
+    "priority": "Must",
+    "milestone": "M2",
+    "status": "Đang phân tích",
+    "depends": [
+      "FR-07"
+    ],
+    "tests": [
+      {
+        "given": "Một đợt chỉ còn 1 chỗ, hai khách thử nghiệm cùng chọn 1 người",
+        "when": "Gửi đồng thời hai đơn riêng biệt",
+        "then": "Đúng một đơn được tạo, người còn lại nhận thông báo hết chỗ, số chỗ còn lại bằng 0."
+      },
+      {
+        "given": "Đợt đi còn 3 chỗ, hai khách thử nghiệm mỗi người chọn 2 chỗ",
+        "when": "Gửi đồng thời cả hai yêu cầu",
+        "then": "Một đơn 2 người được tạo, một đơn bị từ chối và còn 1 chỗ. Không có đơn nhận một phần."
+      }
+    ]
+  },
+  {
+    "id": "NFR-04",
+    "title": "Sử dụng trên màn hình nhỏ",
+    "epic": "E4",
+    "source": "BR-04",
+    "actor": "Khách dùng điện thoại",
+    "need": "đọc và thao tác được trên màn hình hẹp",
+    "value": "hoàn thành đặt tour bằng thiết bị cá nhân",
+    "priority": "Should",
+    "milestone": "M2",
+    "status": "Backlog",
+    "depends": [
+      "FR-03",
+      "FR-06"
+    ],
+    "tests": [
+      {
+        "given": "Trình duyệt có vùng hiển thị rộng 360 px ở tỷ lệ 100%",
+        "when": "Mở các trang tìm tour, chi tiết và đặt chỗ",
+        "then": "Không trang nào phải cuộn ngang. Ngày đi, giá, số người và nút chính không bị che hoặc cắt chữ."
+      },
+      {
+        "given": "Trình duyệt có vùng hiển thị 390 × 844 px, đang mở biểu mẫu đặt chỗ",
+        "when": "Nhập số người không hợp lệ rồi sửa thành một giá trị hợp lệ",
+        "then": "Thông báo xuất hiện ngay cạnh trường nhập, biến mất khi sửa đúng và tổng tiền đọc được mà không cần phóng to."
+      }
+    ]
+  }
+]

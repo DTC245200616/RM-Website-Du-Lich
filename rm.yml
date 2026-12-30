@@ -1,0 +1,48 @@
+name: Quan ly yeu cau
+'on':
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'seed = tạo mục còn thiếu, report = xem báo cáo, check = kiểm tra tài liệu'
+        type: choice
+        required: true
+        default: seed
+        options:
+          - seed
+          - report
+          - check
+permissions:
+  contents: read
+  issues: read
+concurrency:
+  group: rm-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Kiểm tra dữ liệu và liên kết giữa các yêu cầu
+        run: python3 tools/rm.py check
+      - name: Thống kê từ Issues
+        if: inputs.mode == 'report'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/rm.py report
+  seed:
+    needs: verify
+    if: inputs.mode == 'seed' && github.ref_name == github.event.repository.default_branch && github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Tạo nhãn, mốc và Issues còn thiếu
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/rm.py seed
